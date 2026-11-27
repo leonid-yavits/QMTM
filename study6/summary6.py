@@ -78,6 +78,17 @@ for ds in ("mnist", "fmnist", "imdb"):
     rs = E3[(ds, 4)]; b = best[(ds, 160)]
     S["E3_4"][ds] = dict(fptm=acc(rs), sd=st.stdev(100 * r["test"] for r in rs), best160=b["acc"], arm=b["arm"],
                          sd160=st.stdev(G[(ds, 160, b["cfg"], b["s"], b["T"])]))
+    # cost at this point: FPTM with 4 clauses per class against the best binary arm with 160 (Section 6.3)
+    name, n, K = next((c[0], c[1], c[2]) for c in CASES if MAP[c[0]] == ds)
+    LF = rs[0]["LF"]; nu = round(st.mean(r["stats"]["used_features"] for r in rs)); isqm = b["arm"].startswith("Q")
+    case = (name, n, K, b["arm"], 160, False, isqm)
+    full = {r["sensing"]: r for r in rows_for(*case, n_used=nu, LFs=(LF,), fptm_clauses=4)}
+    clip = {r["sensing"]: r for r in rows_for(*case, n_used=nu, LFs=(LF,), fptm_clauses=4, Q=min(LF, 16))}
+    qa = st.mean(100 * dict(zip(r["stats"]["q"], r["stats"]["q_test"]))[min(LF, 16)] for r in rs)
+    S["E3_4"][ds].update(LF=LF, used_frac=nu / n, acc_Q16=qa, cost_full=full, cost_Q16=clip)
+    print("E3_4 cost", ds, "LF", LF, "used", round(100 * nu / n, 1), "accQ16", round(qa, 2),
+          {k: {m: round(v[m], 2) for m in ("latency", "thr_area", "eff")} for k, v in full.items()},
+          "| Q16", {k: {m: round(v[m], 2) for m in ("latency", "thr_area", "eff")} for k, v in clip.items()})
 # 6. E2b collapse statistics at the best margin (chosen on test means)
 S["E2b_best"] = {}
 for ds in sorted({k[0] for k in E2b}):

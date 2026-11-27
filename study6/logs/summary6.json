@@ -1101,21 +1101,154 @@
    "sd": 0.16643316977093428,
    "best160": 91.38666666666667,
    "arm": "QM",
-   "sd160": 0.1464012750399808
+   "sd160": 0.1464012750399808,
+   "LF": 64,
+   "used_frac": 0.9579081632653061,
+   "acc_Q16": 93.71333333333334,
+   "cost_full": {
+    "threshold": {
+     "encoding": "MNIST",
+     "arm": "QM",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 751,
+     "latency": 8.234375,
+     "thr_area": 0.205859375,
+     "eff": 1.5949174078780177,
+     "edp": 13.133148030495553,
+     "breakeven": null
+    }
+   },
+   "cost_Q16": {
+    "threshold": {
+     "encoding": "MNIST",
+     "arm": "QM",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 751,
+     "latency": 4.953125,
+     "thr_area": 0.12382812500000001,
+     "eff": 0.39872935196950443,
+     "edp": 1.9749563214739516,
+     "breakeven": null
+    }
+   }
   },
   "fmnist": {
    "fptm": 80.81666666666666,
    "sd": 0.3980368492154085,
    "best160": 79.85666666666667,
    "arm": "QM",
-   "sd160": 0.11930353445448763
+   "sd160": 0.11930353445448763,
+   "LF": 64,
+   "used_frac": 1.0,
+   "acc_Q16": 80.39333333333333,
+   "cost_full": {
+    "threshold": {
+     "encoding": "Fashion-MNIST",
+     "arm": "QM",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 784,
+     "latency": 8.234375,
+     "thr_area": 0.205859375,
+     "eff": 1.5949174078780177,
+     "edp": 13.133148030495553,
+     "breakeven": null
+    }
+   },
+   "cost_Q16": {
+    "threshold": {
+     "encoding": "Fashion-MNIST",
+     "arm": "QM",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 784,
+     "latency": 4.953125,
+     "thr_area": 0.12382812500000001,
+     "eff": 0.39872935196950443,
+     "edp": 1.9749563214739516,
+     "breakeven": null
+    }
+   }
   },
   "imdb": {
    "fptm": 89.26533333333333,
    "sd": 0.12095178102588651,
    "best160": 88.83866666666667,
    "arm": "TMR",
-   "sd160": 0.17386584866883545
+   "sd160": 0.17386584866883545,
+   "LF": 64,
+   "used_frac": 0.7598,
+   "acc_Q16": 89.25999999999999,
+   "cost_full": {
+    "binary": {
+     "encoding": "IMDb",
+     "arm": "TMR",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "binary",
+     "n_used": 3799,
+     "latency": 5704.227272727273,
+     "thr_area": 142.60568181818184,
+     "eff": 0.31345615438456154,
+     "edp": 1788.0251446446264,
+     "breakeven": 1.0
+    },
+    "threshold": {
+     "encoding": "IMDb",
+     "arm": "TMR",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 3799,
+     "latency": 10.272727272727273,
+     "thr_area": 0.25681818181818183,
+     "eff": 1.6,
+     "edp": 16.436363636363637,
+     "breakeven": null
+    }
+   },
+   "cost_Q16": {
+    "binary": {
+     "encoding": "IMDb",
+     "arm": "TMR",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "binary",
+     "n_used": 3799,
+     "latency": 5702.954545454545,
+     "thr_area": 142.57386363636363,
+     "eff": 0.31345615438456154,
+     "edp": 1787.626200448137,
+     "breakeven": 1.0
+    },
+    "threshold": {
+     "encoding": "IMDb",
+     "arm": "TMR",
+     "C": 160,
+     "equal_accuracy": false,
+     "LF": 64,
+     "sensing": "threshold",
+     "n_used": 3799,
+     "latency": 4.636363636363637,
+     "thr_area": 0.11590909090909092,
+     "eff": 0.4,
+     "edp": 1.8545454545454545,
+     "breakeven": null
+    }
+   }
   }
  },
  "E2b_best": {
