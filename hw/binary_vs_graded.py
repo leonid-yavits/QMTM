@@ -1,10 +1,10 @@
-"""Binary versus graded clause evaluation in the AP(TM) cycle model (Section 4.6 of "Binary versus graded clause evaluation
+"""Binary versus graded clause evaluation in the AP(TM) cycle model (Section 4.1 and Table 3 of "Binary versus graded clause evaluation
 for in-memory Tsetlin machines at small clause budgets").
 Binary clause (vanilla TM, R1, QM): one compare + one write per inference (QM needs a threshold compare).
 Graded clause (FPTM): miss count m_j clipped at L_F, then score max(0, b_j - m_j).
   Exact-match search (AP(TM)): built feature by feature. Per used feature: one compare on the feature's literal columns + one
   write (2 cycles), then either a saturating thermometer update (3 cycles per level, min(L_F, t) levels at feature t)
-  or a c-bit counter increment with the AP(TM) saturating increment (2c+1 compares + 2c+2 writes, Sec. 4.3),
+  or a c-bit counter increment with the AP(TM) saturating increment (2c+1 compares + 2c+2 writes, Appendix C.2),
   c = ceil(log2(L_F + 1)). The cheaper counter is taken. Final clip: a c-bit subtraction, 4c cycles (bound).
   Threshold search (approximate-search CAM): L_F threshold compares + writes at L_F reference settings (2 L_F cycles).
   Clipping the score at Q < L_F at inference: call rows_for with LFs=(Q,).
@@ -12,7 +12,7 @@ Vote: binary clauses one bit-plane; graded clauses c bit-planes, each reduced li
 Energy proxy (cell operations): compare of a full row = M (+ tau_max bias cells for QM) cells; bit-serial step = 1 cell
 per row per cycle. Break-even used-feature fraction: fraction of features FPTM may use before the binary arm loses its
 energy-efficiency advantage (exact-match search).
-The table of Section 4.6 is produced by study6/summary6.py, which calls rows_for with the measured used-feature counts, the
+Table 3 is produced by study6/summary6.py, which calls rows_for with the measured used-feature counts, the
 measured L_F and the equal-accuracy binary arms. CASES and main() below reproduce only the earlier all-features bound
 (R8 at C = 20), kept for reference; they are not the numbers of the table."""
 import math, json
@@ -27,7 +27,7 @@ def graded_bitserial(n, LF):
     return min(thermo, binc)
 def rows_for(name, n, K, arm, C, eq, isqm, n_used=None, LFs=(4, 16, 64), fptm_clauses=6):
     """Cost ratios for one encoding. n_used: features used by FPTM (default all n, the upper bound).
-    fptm_clauses: FPTM clauses per class (default 6, as in Table 9)."""
+    fptm_clauses: FPTM clauses per class (default 6, as in Table 3)."""
     nu = n if n_used is None else n_used
     M = 2 * n; rB, rF = C * K, fptm_clauses * K
     res = []

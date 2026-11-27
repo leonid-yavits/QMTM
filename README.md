@@ -1,9 +1,12 @@
-# QMTM: qualified-majority clauses and targeted forgetting for clause-constrained Tsetlin machines
+# Binary versus graded clause evaluation for in-memory Tsetlin machines (branch `binary-vs-graded`)
 
 Code, protocols and raw result logs for the paper
 
-> "Qualified-majority clauses and targeted forgetting for clause-constrained Tsetlin machines on associative processors"
-> (under review).
+> "Binary versus graded clause evaluation for in-memory Tsetlin machines at small clause budgets"
+> (H. Shrot and L. Yavits, in preparation).
+
+The branch `main` holds the earlier version of the paper on qualified-majority (QM) clauses and targeted forgetting (R1).
+This branch adds Study 6 (binary against graded clauses) and the cost model of graded clause evaluation.
 
 Each protocol (`study*/PROTOCOL.md`) was written before the runs it covers and amended only before the affected
 runs. The protocols are internal documents, not external registrations.
@@ -33,18 +36,20 @@ doi:10.1016/j.eswa.2026.134830).
 | `study5/` | Symmetric control (s = 1.5 also offered to TMR and QM, and to QMR in Study 1), literal-budget ablation (TMR and QM without L), and the budget sweep with TMR and QM re-tuned. `PROTOCOL.md` with amendments A1 to A3 |
 | `hw/qmtm_hw.py` | analytical AP(TM) cost model of the additions (projections, not measurements) |
 | `hw/clausemax.py` | largest-clause check behind the clamped QM tolerance (`clausemax.out`) |
+| `study6/` | Study 6: binary against graded (FPTM) clauses. `PROTOCOL.md` with amendments A1 to A3, FPTM drivers, job lists, `analyze6.py`, `summary6.py` (numbers of Sections 4.1 and 6.1 to 6.3), `fig_levels.py`, logs E1, E2, E2b and E3 |
+| `hw/binary_vs_graded.py` | cycle model of binary against graded clause evaluation (Section 4.1, Table 3) |
 | `paper/` | scripts that build the paper's tables, number macros and figures from the logs |
 
 ## Studies and their names in the paper
 
 | Folder | Name in the paper |
 |---|---|
-| `study1/` | Study 1 (Section 6.1) |
-| `study2/` | Study 2: density rule (Section 6.2) and budget sweep (Section 6.5) |
-| `study4/` | Baseline controls, TM_ext (Section 6.3) |
-| `study5/` | Symmetric control (Section 6.3), literal-budget ablation (Section 6.4) and the sweep with the rule arm re-tuned (Section 6.5) |
-
-There is no `study3/`: that study concerned a baseline outside the scope of the paper.
+| `study1/` | Study 1 (Appendix C.4) |
+| `study2/` | Study 2: part A, FPTM comparison (Section 6.1, per-run logs `fptm_tune.jsonl`, `fptm_confirm.jsonl`); density rule (Appendix C.5); budget sweep (Appendix C.8) |
+| supplementary material | Study 3: exploratory study of FPTM with binary clause output (Section 6.1) |
+| `study4/` | Study 4: baseline controls, TM_ext (Appendix C.6) |
+| `study5/` | Study 5: symmetric control (Appendix C.6), literal-budget ablation (Appendix C.7) and the sweep with the rule arm retuned (Appendix C.8) |
+| `study6/` | Study 6: E1 to E3 and E2b (Sections 6.1 to 6.3, Table 3) |
 
 ## Logs
 
