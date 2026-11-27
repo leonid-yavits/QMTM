@@ -37,7 +37,7 @@ doi:10.1016/j.eswa.2026.134830).
 | `hw/qmtm_hw.py` | analytical AP(TM) cost model of the additions (projections, not measurements) |
 | `hw/clausemax.py` | largest-clause check behind the clamped QM tolerance (`clausemax.out`) |
 | `study6/` | Study 6: binary against graded (FPTM) clauses. `PROTOCOL.md` with amendments A1 to A3, FPTM drivers, job lists, `analyze6.py`, `summary6.py` (numbers of Sections 4.1 and 6.1 to 6.3), `fig_levels.py`, logs E1, E2, E2b and E3 |
-| `hw/binary_vs_graded.py` | cycle model of binary against graded clause evaluation (Section 4.1, Table 3) |
+| `hw/binary_vs_graded.py` | cycle model of binary against graded clause evaluation (Section 4.1, Table 4) |
 | `paper/` | scripts that build the paper's tables, number macros and figures from the logs |
 
 ## Studies and their names in the paper
@@ -49,7 +49,7 @@ doi:10.1016/j.eswa.2026.134830).
 | supplementary material | Study 3: exploratory study of FPTM with binary clause output (Section 6.1) |
 | `study4/` | Study 4: baseline controls, TM_ext (Appendix C.6) |
 | `study5/` | Study 5: symmetric control (Appendix C.6), literal-budget ablation (Appendix C.7) and the sweep with the rule arm retuned (Appendix C.8) |
-| `study6/` | Study 6: E1 to E3 and E2b (Sections 6.1 to 6.3, Table 3) |
+| `study6/` | Study 6: E1 to E3 and E2b (Sections 6.1 to 6.3, Table 4) |
 
 ## Logs
 

@@ -37,7 +37,7 @@ E2 r8_V5000 LF1 88.36 LF4 92.24 best5 90.65 TMR E1 93.02 E2b {3: 75.96, 5: 77.86
 E2 sector_V1000 LF1 26.87 LF4 24.74 best5 21.2 QP E1 29.4 E2b {3: 17.67, 5: 14.78, 16: 12.96}
 Q16 over LF=64 cells {'n': 11, 'median_loss': 0.18085685063923052, 'max_loss': 0.7785085091475281}
 COST R52 (V=1k) E1 acc 82.9 LF 64 used 100.0 bin TMR 10 84.62 eq True dQ -0.78
-      binary full {'latency': 127.9, 'thr_area': 76.74, 'eff': 9.9, 'edp': 1266.7} be 0.101 | Q {'latency': 96.59, 'thr_area': 57.96, 'eff': 7.5, 'edp': 724.67}
+      binary full {'latency': 127.9, 'thr_area': 76.74, 'eff': 9.9, 'edp': 1266.7} be 0.101 | Q {'latency': 125.93, 'thr_area': 75.56, 'eff': 9.9, 'edp': 1247.11}
       threshold full {'latency': 7.39, 'thr_area': 4.44, 'eff': 38.4, 'edp': 283.85} be None | Q {'latency': 5.06, 'thr_area': 3.04, 'eff': 9.6, 'edp': 48.6}
 COST R52 (V=1k) E2_LF4 acc 83.98 LF 4 used 100.0 bin TMR 10 84.62 eq True dQ -0.0
       binary full {'latency': 54.18, 'thr_area': 32.51, 'eff': 4.19, 'edp': 227.16} be 0.239 | Q {'latency': 54.18, 'thr_area': 32.51, 'eff': 4.19, 'edp': 227.16}
@@ -63,7 +63,7 @@ COST Fashion-MNIST E1 acc 83.67 LF 64 used 100.0 bin QM 160 79.86 eq False dQ -0
 COST Fashion-MNIST E2_LF4 acc 73.32 LF 4 used 57.1 bin QM 5 74.71 eq True dQ 0.0
       threshold full {'latency': 3.03, 'thr_area': 3.64, 'eff': 4.78, 'edp': 14.52} be None | Q {'latency': 3.03, 'thr_area': 3.64, 'eff': 4.78, 'edp': 14.52}
 COST IMDb E1 acc 89.21 LF 64 used 82.6 bin TMR 160 88.84 eq False dQ -0.01
-      binary full {'latency': 6201.05, 'thr_area': 232.54, 'eff': 0.51, 'edp': 3169.61} be 1.0 | Q {'latency': 4697.5, 'thr_area': 176.16, 'eff': 0.39, 'edp': 1818.98}
+      binary full {'latency': 6201.05, 'thr_area': 232.54, 'eff': 0.51, 'edp': 3169.61} be 1.0 | Q {'latency': 6199.68, 'thr_area': 232.49, 'eff': 0.51, 'edp': 3168.91}
       threshold full {'latency': 10.59, 'thr_area': 0.4, 'eff': 2.4, 'edp': 25.42} be None | Q {'latency': 4.86, 'thr_area': 0.18, 'eff': 0.6, 'edp': 2.92}
 COST IMDb E2_LF4 acc 87.94 LF 4 used 34.3 bin TMR 40 88.12 eq True dQ 0.0
       binary full {'latency': 1203.25, 'thr_area': 180.49, 'eff': 0.36, 'edp': 433.49} be 0.953 | Q {'latency': 1203.25, 'thr_area': 180.49, 'eff': 0.36, 'edp': 433.49}

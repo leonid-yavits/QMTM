@@ -69,7 +69,7 @@ for name, n, K, _a, _C, _eq, _q in CASES:
         qa = st.mean(100 * dict(zip(r["stats"]["q"], r["stats"]["q_test"]))[Q] for r in rs)
         case = (name, n, K, b["arm"], C or 160, C is not None, isqm)
         r1 = {r["sensing"]: r for r in rows_for(*case, n_used=nu, LFs=(LF,))}
-        rq = {r["sensing"]: r for r in rows_for(*case, n_used=nu, LFs=(Q,))}
+        rq = {r["sensing"]: r for r in rows_for(*case, n_used=nu, LFs=(LF,), Q=Q)}
         S["cost"].append(dict(encoding=name, ref=ref, fptm_acc=a, LF=LF, used_frac=nu / n, binary_C=C or 160, equal=C is not None,
                               binary_arm=b["arm"], binary_acc=b["acc"], Q=Q, dQ=qa - a, full=r1, clipped=rq))
 # 5. E3 points (4 FPTM clauses per class) against the best binary arm with 160 clauses per class
